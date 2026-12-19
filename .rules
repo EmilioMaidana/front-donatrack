@@ -1,0 +1,35 @@
+Reglas de Arquitectura Frontend - DonaTrack
+
+1. Stack tecnológico
+
+- HTML5 multipágina para estructura y navegación estándar del navegador.
+- JavaScript moderno para lógica de interfaz e integración con servicios.
+- Handlebars para plantillas reutilizables.
+- CSS puro en hojas externas para todo el diseño propio.
+- Vite como servidor de desarrollo y compilación multipágina.
+- Axios para comunicación HTTP; Leaflet y Google Identity Services se conservan como integraciones externas.
+
+No introducir React, frameworks de UI, enrutadores del lado cliente ni CSS-in-JS. No colocar estilos propios en atributos HTML.
+
+2. Organización
+
+- `portal/`: un documento HTML por vista.
+- `src/portal/`: controladores JavaScript de página y hojas CSS.
+- `src/portal/templates/`: plantillas Handlebars.
+- `src/portal/shared/`: sesión, API e integraciones compartidas.
+
+Cada documento enlaza su controlador JavaScript mediante un módulo ES. Las vistas comparten cascarones y fragmentos mediante parciales de Handlebars. Los enlaces internos usan rutas de páginas HTML; los identificadores de recursos pueden ir en query parameters.
+
+3. Autenticación y seguridad
+
+- Google Identity Services entrega el token de Google al backend para el intercambio; el frontend conserva únicamente el JWT de DonaTrack.
+- `src/portal/shared/session.js` persiste la sesión en `localStorage` usando el formato compatible con la sesión anterior.
+- `src/portal/shared/api.js` inyecta Bearer en las llamadas autenticadas y redirige al login al recibir HTTP 401.
+- El backend valida autorización y roles para cada operación; las comprobaciones de interfaz solo orientan la navegación.
+- Los datos se insertan mediante Handlebars escapado o APIs DOM seguras; no interpolar entrada de usuarios en HTML sin escapar.
+
+4. Estilos y accesibilidad
+
+- El diseño propio vive en `src/portal/styles.css`.
+- Mantener HTML semántico, etiquetas asociadas a campos, estados de carga/error y controles utilizables con teclado.
+- Los estilos de Leaflet o Google generados por sus SDK quedan fuera de la regla de CSS propio.

@@ -1,0 +1,101 @@
+<header class="page-heading">
+  <div>
+    <h1>Donantes</h1>
+    <p>Directorio de donantes registrados.</p>
+  </div>
+  <input id="donante-filter" class="search-input" type="search" placeholder="Buscar por nombre o correo" aria-label="Filtrar donantes por nombre o correo" />
+</header>
+<section class="dashboard-panel table-wrap" aria-label="Listado de donantes">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th scope="col">Nombre</th>
+        <th scope="col">Correo</th>
+        <th scope="col">Tipo</th>
+        <th scope="col">Documento</th>
+        <th scope="col">Acción</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#if donantes.length}}
+        {{#each donantes}}
+        <tr data-donante-row>
+          <td>{{name}}</td>
+          <td>{{email}}</td>
+          <td>{{type}}</td>
+          <td>{{document}}</td>
+          <td>
+            <div class="table-actions">
+              <button
+                class="icon-circle-btn icon-circle-edit"
+                type="button"
+                data-edit-donante="{{email}}"
+                aria-label="Editar donante {{name}}"
+                title="Editar"
+              >
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+              </button>
+              <button
+                class="icon-circle-btn icon-circle-delete"
+                type="button"
+                data-delete-donante="{{email}}"
+                aria-label="Eliminar donante {{name}}"
+                title="Eliminar"
+              >
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 6h18" />
+                  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                  <path d="M10 11v6" />
+                  <path d="M14 11v6" />
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+        {{/each}}
+      {{else}}
+        <tr><td colspan="5">No hay donantes.</td></tr>
+      {{/if}}
+    </tbody>
+  </table>
+</section>
+
+<dialog id="edit-donante-dialog" class="native-dialog" aria-modal="true" aria-labelledby="edit-donante-title">
+  <form id="donante-edit" class="registration-form">
+    <h2 id="edit-donante-title">Editar donante</h2>
+    <input type="hidden" name="originalEmail" />
+    <div id="edit-human-fields">
+      <label class="field"><span>Nombre</span><input name="nombre" required /></label>
+      <label class="field"><span>Apellido</span><input name="apellido" required /></label>
+      <label class="field"><span>DNI</span><input name="dni" required /></label>
+    </div>
+    <div id="edit-legal-fields" hidden>
+      <label class="field"><span>Razón social</span><input name="razonSocial" /></label>
+      <label class="field">
+        <span>Tipo de organización</span>
+        <select name="tipo">
+          <option>ONG</option>
+          <option>EMPRESA</option>
+          <option>INSTITUCION</option>
+          <option>GUBERNAMENTAL</option>
+        </select>
+      </label>
+      <label class="field"><span>Rubro</span><input name="rubro" /></label>
+    </div>
+    <label class="field"><span>Correo electrónico</span><input name="email" type="email" required /></label>
+    <label class="field"><span>Teléfono</span><input name="telefono" type="tel" /></label>
+    <label class="field"><span>Calle</span><input name="calle" /></label>
+    <label class="field"><span>Altura</span><input name="altura" type="number" min="0" /></label>
+    <p id="edit-error" class="form-error" hidden></p>
+    <div class="form-actions">
+      <button class="button button-outline" type="button" data-close-dialog>Cancelar</button>
+      <button class="button button-primary" type="submit">Guardar cambios</button>
+    </div>
+  </form>
+</dialog>
